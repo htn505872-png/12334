@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        body { font-family: 'Cairo', sans-serif; background-color: #050505; color: #e2e8f0; }
+        .sidebar-link { display: block; padding: 12px; margin-bottom: 8px; border-radius: 8px; transition: 0.3s; color: #94a3b8; font-weight: bold; }
+        .sidebar-link:hover, .active-link { background: #1e1b4b; color: #a855f7; border-right: 4px solid #a855f7; }
+        .content-card { background: #0f0f1a; border: 1px solid #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <nav class="flex justify-between items-center p-6 border-b border-gray-800 bg-[#0a0a0a]">
+        <div class="font-bold text-2xl text-[#a855f7]">RESPECT</div>
+        <div class="hidden md:flex gap-8 font-bold">
+            <a href="#" class="hover:text-[#a855f7]">الرئيسية</a>
+            <a href="#" class="text-[#a855f7]">القوانين</a>
+            <a href="#" class="hover:text-[#a855f7]">تقديم وظيفة</a>
+        </div>
+        <button class="bg-[#1e1b4b] border border-[#a855f7] px-6 py-2 rounded-full font-bold text-sm">تسجيل الدخول</button>
+    </nav>
+
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 p-6">
+        
+        <aside class="w-full md:w-64 space-y-2">
+            <h2 class="text-[#a855f7] font-bold mb-4 px-2">أقسام القوانين</h2>
+            <a href="#basic" class="sidebar-link active-link">القوانين الأساسية</a>
+            <a href="#police" class="sidebar-link">قوانين الشرطة</a>
+            <a href="#warns" class="sidebar-link">نظام الوورنات</a>
+        </aside>
+
+        <main class="flex-1">
+            
+            <section id="basic">
+                <h2 class="text-2xl font-bold text-[#a855f7] mb-4">القوانين الأساسية</h2>
+                <div class="content-card">
+                    <h3 class="font-bold text-lg mb-2">قوانين الحياة الجديدة (NLR)</h3>
+                    <p class="text-sm text-gray-400 leading-7">في حال اغمائك بشكل كامل لا يمكنك الكلام او الحركة او فعل أي شيء. في حال تم اسقاطك من قبل شخص وتم انعاشك من قبل مسعفين تستطيع تذكر جميع الاحداث.</p>
+                </div>
+                <div class="content-card">
+                    <h3 class="font-bold text-lg mb-2">الباور جيمنج (PowerGaming)</h3>
+                    <p class="text-sm text-gray-400 leading-7">استخدام الوسائل غير موجودة في اللعبة للحصول على ميزة أو عدم التوافق مع العالم بطريقة معقولة وبشكل واقعي.</p>
+                </div>
+                <div class="content-card">
+                    <h3 class="font-bold text-lg mb-2">الخوف على الحياة (NVL)</h3>
+                    <p class="text-sm text-gray-400 leading-7">عدم الخوف بشكل واقعي على حياتك عندما تتعرض للتهديد بالأسلحة أو بأذى شديد من وسائل أخرى يعتبر مخالفة.</p>
+                </div>
+            </section>
+
+            <section id="police" class="mt-10">
+                <h2 class="text-2xl font-bold text-[#a855f7] mb-4">قوانين الشرطة</h2>
+                <div class="content-card">
+                    <p class="text-sm text-gray-400 leading-7">
+                        - يجب أن يكون رجل الأمن مهذب تجاه المواطنين ومع زملائهم.<br>
+                        - لا يجوز لرجال الأمن ارتكاب أي عمل من أعمال الفساد.<br>
+                        - لا يجوز لهم استخدام لغة أو إيماءات بذيئة أو عنيفة تجاه المواطنين.
+                    </p>
+                </div>
+            </section>
+
+            <section id="warns" class="mt-10">
+                <h2 class="text-2xl font-bold text-[#a855f7] mb-4">نظام الوورنات</h2>
+                <div class="content-card bg-gradient-to-r from-[#1e1b4b] to-[#050505]">
+                    <p class="text-sm text-gray-300 leading-8">
+                        1 وارن: بدون إجراء | 2 وارن: باند 12 ساعة | 4 وارن: باند 24 ساعة<br>
+                        6 وارن: باند 3 أيام | 8 وارن: باند 7 أيام | 10 وارن: باند 10 أيام<br>
+                        12 وارن: باند أسبوعين | 14 وارن: باند 3 أسابيع | 15 وارن: باند نهائي.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // تفعيل الروابط عند الضغط
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active-link'));
+                this.classList.add('active-link');
+            });
+        });
+    </script>
+</body>
+</html>
